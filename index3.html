@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closures</title>
+</head>
+
+<body>
+    <button onclick="increse()">Increase Counter</button>
+    <p id="count">Counter :- 0</p>
+
+    <script>
+        function makeCounter() {
+            let count = 0;
+            return function () {
+                count++;
+                return count;
+            }
+
+        }
+
+        const counter = makeCounter();
+        function increse() {
+            document.getElementById('count').textContent = "Counter :- " + counter();
+        }    
+    </script>
+</body>
+
+</html>

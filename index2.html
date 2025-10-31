@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promises</title>
+</head>
+
+<body>
+    <button onclick="runPromise()">Run Promise</button>
+    <pre id="output"></pre>
+
+    <script>
+
+        function runPromise() {
+            document.getElementById('output').textContent = "Waiting For Promise To resolve"
+            const myPromise = new Promise((resolve) => {
+                setTimeout(() => resolve("Promise resolved! ✅"), 2000);
+                console.log("Promised")
+
+            });
+            myPromise.then(result => {
+                document.getElementById('output').textContent = result;
+            })
+        }
+    </script>
+</body>
+
+</html>
